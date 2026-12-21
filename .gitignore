@@ -1,0 +1,11 @@
+# Build output
+target/
+dist/*
+!dist/tinycode-windows.zip
+__pycache__/
+
+# Mac Finder files
+.DS_Store
+
+# Settings with the API key; normally in the home folder, never in git
+.tinycode.conf

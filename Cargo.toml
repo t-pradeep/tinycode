@@ -1,0 +1,25 @@
+[package]
+name = "tinycode"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# native-tls uses the operating system's TLS library, which keeps the binary small.
+anthropic = { version = "0.3.0", default-features = false, features = ["native-tls"] }
+serde = { version = "1.0.230", features = ["derive"] }
+tokio = { version = "1.55.0", features = ["rt", "macros", "process", "time", "io-util", "signal"] }
+
+[target.'cfg(unix)'.dependencies]
+rustyline = { version = "19.0.0", default-features = false }
+
+[dev-dependencies]
+anthropic = { version = "0.3.0", default-features = false, features = ["test-util"] }
+serde_json = "1"
+
+[profile.release]
+# Small beats fast here: the program mostly waits for the network.
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

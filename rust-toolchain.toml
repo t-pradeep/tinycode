@@ -1,0 +1,5 @@
+# Used only in this folder; other projects keep their own Rust version.
+[toolchain]
+channel = "1.100.1"
+components = ["clippy", "rustfmt", "llvm-tools"]
+targets = ["x86_64-pc-windows-msvc"]
